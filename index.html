@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-adsense-account" content="ca-pub-1055293481037434" />
+  <title>ValyrianType — Thocky Mechanical Typing Arena & WPM Heatmap | Valyriancipher</title>
+  <meta name="description" content="ValyrianType (Chapter XXXIII) — A tactile mechanical keyboard typing arena with synthesized Creamy Thock, Click, and Typewriter sounds, live WPM ghost racer, coding mode, and key accuracy heatmaps. 100% offline, zero login." />
+  <meta name="keywords" content="ValyrianType, mechanical typing test, thocky keyboard sound, WPM test offline, coding typing practice, Valyriancipher" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://valyriancipher.github.io/type/" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#050a08" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307110d'/%3E%3Cpath d='M18 19 L32 47 L46 19' fill='none' stroke='%2334d399' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://valyriancipher.github.io/type/" />
+  <meta property="og:title" content="ValyrianType — Thocky Mechanical Typing Arena | Valyriancipher" />
+  <meta property="og:description" content="Practice speed typing with real-time synthesized mechanical switch sounds, ghost-racer caret, coding snippets, and per-key accuracy heatmaps." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ValyrianType",
+    "operatingSystem": "Web, Windows, Android",
+    "applicationCategory": "EducationalApplication",
+    "softwareVersion": "1.0.0",
+    "url": "https://valyriancipher.github.io/type/",
+    "author": { "@type": "Person", "name": "Valyriancipher" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050a08;
+      --panel: rgba(11, 20, 16, 0.9);
+      --surface: #0f1d16;
+      --surface-hi: #162b21;
+      --border: rgba(52, 211, 153, 0.22);
+      --border-hi: rgba(52, 211, 153, 0.58);
+      --emerald: #10b981;
+      --emerald-hi: #34d399;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --text: #ecfdf5;
+      --muted: #86a397;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(16,185,129,0.16), #050a08 65%);
+      color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      display: flex; flex-direction: column;
+    }
+    button, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    header {
+      padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border); background: rgba(6, 12, 9, 0.9); backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .logo-v {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #34d399, #059669 75%);
+      color: #03150e; font-size: 21px; font-weight: 900; box-shadow: 0 0 20px rgba(16,185,129,0.45);
+    }
+    .brand h1 { font-size: 17px; letter-spacing: 0.04em; }
+    .brand span { font-size: 11px; color: var(--muted); display: block; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 12.5px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: border-color 0.14s, background 0.14s;
+    }
+    .btn:hover { border-color: var(--emerald-hi); background: var(--surface-hi); }
+    .btn.primary { background: linear-gradient(135deg, #10b981, #059669); color: #03150e; border: none; font-weight: 700; }
+    .btn.active { background: rgba(16,185,129,0.2); border-color: var(--emerald-hi); color: var(--emerald-hi); }
+    .btn.bmc { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.38); color: #fcd34d; }
+
+    main {
+      flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 18px 28px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel);
+    }
+    .seg { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .seg-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-right: 4px; font-weight: 700; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--panel);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .stat-card span { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+    .stat-card strong { font-size: 26px; font-family: ui-monospace, Consolas, monospace; color: var(--emerald-hi); }
+
+    .arena {
+      position: relative; padding: 24px 26px; border-radius: 18px;
+      border: 1px solid var(--border-hi); background: rgba(7, 14, 11, 0.94);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55); cursor: text; min-height: 175px;
+    }
+    .arena-text {
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 21px; line-height: 1.72; letter-spacing: 0.01em;
+      user-select: none; word-break: break-word; white-space: pre-wrap;
+    }
+    .ch { color: #4d6b5e; position: relative; border-radius: 3px; }
+    .ch.ok { color: #ecfdf5; }
+    .ch.bad { color: #fca5a5; background: rgba(239,68,68,0.28); text-decoration: underline; }
+    .ch.cur { background: rgba(52, 211, 153, 0.25); color: #fff; box-shadow: inset 2px 0 0 #34d399; }
+    .ch.ghost { box-shadow: inset 2px 0 0 rgba(245, 158, 11, 0.9); background: rgba(245, 158, 11, 0.13); }
+    #hiddenInput { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+
+    .arena-hint {
+      margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px;
+    }
+
+    /* Mechanical On-Screen Keyboard & Heatmap */
+    .kb-wrap {
+      padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--panel);
+      display: flex; flex-direction: column; gap: 6px; align-items: center; overflow-x: auto;
+    }
+    .kb-row { display: flex; gap: 5px; justify-content: center; }
+    .kcap {
+      min-width: 40px; height: 38px; padding: 0 8px; border-radius: 8px;
+      border: 1px solid var(--border); border-bottom-width: 3px;
+      background: linear-gradient(180deg, #13251d, #0a1510);
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700;
+      display: grid; place-items: center; color: #b7d7c8; transition: transform 0.05s, background 0.1s;
+    }
+    .kcap.wide { min-width: 72px; }
+    .kcap.space { min-width: 240px; }
+    .kcap.pressed { transform: translateY(2px); border-bottom-width: 1px; background: #10b981; color: #03150e; border-color: #6ee7b7; }
+    .kcap.hm-good { background: rgba(16, 185, 129, 0.34); border-color: #34d399; color: #ecfdf5; }
+    .kcap.hm-warn { background: rgba(245, 158, 11, 0.32); border-color: #fbbf24; color: #fef3c7; }
+    .kcap.hm-bad  { background: rgba(239, 68, 68, 0.36); border-color: #f87171; color: #fee2e2; }
+
+    /* Results Drawer */
+    #resBox {
+      display: none; padding: 18px; border-radius: 16px;
+      border: 1px solid var(--border-hi); background: rgba(9, 19, 14, 0.96);
+      gap: 14px; flex-direction: column;
+    }
+    #resBox.show { display: flex; }
+    #wpmChart { width: 100%; height: 110px; border-radius: 10px; background: #040806; border: 1px solid var(--border); }
+
+    /* Custom Text Modal */
+    #customBox { display: none; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); }
+    #customBox.show { display: flex; }
+    #customArea { width: 100%; height: 84px; padding: 10px; border-radius: 9px; border: 1px solid var(--border); background: #040806; resize: vertical; outline: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://valyriancipher.github.io/" target="_blank" rel="noopener noreferrer">
+      <div class="logo-v">V</div>
+      <div>
+        <h1>ValyrianType</h1>
+        <span>Chapter XXXIII · Thocky Mechanical Typing Arena</span>
+      </div>
+    </a>
+    <div class="hdr-right">
+      <button class="btn" id="ghostToggle">👻 Ghost: ON</button>
+      <button class="btn primary" id="restartBtn">↻ New Run</button>
+      <a class="btn bmc" href="https://www.buymeacoffee.com/valyriancipher" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="seg">
+        <span class="seg-lbl">Mode</span>
+        <button class="btn active" data-mode="prose">English</button>
+        <button class="btn" data-mode="code">Code</button>
+        <button class="btn" data-mode="nums">Numbers</button>
+        <button class="btn" data-mode="custom">Custom</button>
+      </div>
+      <div class="seg">
+        <span class="seg-lbl">Time</span>
+        <button class="btn" data-time="15">15s</button>
+        <button class="btn active" data-time="30">30s</button>
+        <button class="btn" data-time="60">60s</button>
+        <button class="btn" data-time="0">Passage</button>
+      </div>
+      <div class="seg">
+        <span class="seg-lbl">Switch</span>
+        <select class="btn" id="soundSel" style="padding:6px 10px;">
+          <option value="thock">Creamy Thock</option>
+          <option value="click">Tactile Click</option>
+          <option value="typewriter">Typewriter</option>
+          <option value="mute">Silent</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="customBox">
+      <textarea id="customArea" placeholder="Paste your own paragraph, notes, or code snippet here..."></textarea>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn primary" id="applyCustom">Load Custom Text</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><span>Net WPM</span><strong id="stWpm">0</strong></div>
+      <div class="stat-card"><span>Accuracy</span><strong id="stAcc">100%</strong></div>
+      <div class="stat-card"><span>Timer</span><strong id="stTime">30s</strong></div>
+      <div class="stat-card"><span>Streak</span><strong id="stStreak">0</strong></div>
+      <div class="stat-card"><span>Best WPM</span><strong id="stBest" style="color:var(--amber);">0</strong></div>
+    </div>
+
+    <div class="arena" id="arena">
+      <input id="hiddenInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <div class="arena-text" id="arenaText"></div>
+      <div class="arena-hint">
+        <span>Click here & start typing · <strong style="color:var(--emerald-hi);">Emerald</strong> = You · <strong style="color:var(--amber);">Amber</strong> = Personal Best Ghost</span>
+        <span>Press <kbd style="padding:2px 6px; border-radius:5px; border:1px solid var(--border); background:#0b1410;">Esc</kbd> anytime to restart</span>
+      </div>
+    </div>
+
+    <div id="resBox">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong style="font-size:17px; color:var(--emerald-hi);" id="resHeadline">Run Complete!</strong>
+          <div style="font-size:12.5px; color:var(--muted);" id="resSub"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="copyRes">📋 Copy Score</button>
+          <button class="btn primary" id="nextRun">Next Passage →</button>
+        </div>
+      </div>
+      <canvas id="wpmChart" width="900" height="110"></canvas>
+    </div>
+
+    <div class="kb-wrap" id="keyboard">
+      <div style="font-size:11px; color:var(--muted); margin-bottom:2px;">Live Mechanical Keyboard & Per-Key Accuracy Heatmap</div>
+    </div>
+  </main>
+
+  <script>
+    const PASSAGES = {
+      prose: [
+        "Great software feels effortless because someone sweated every millisecond of latency, every pixel of contrast, and every edge case before shipping it to the world.",
+        "Speed is not about rushing your fingers across the keyboard; it is about steady rhythm, clean accuracy, and trusting muscle memory to find the next key before your eyes finish the word.",
+        "Building tools that work completely offline gives people real ownership over their work, whether they are on a fast fiber connection or a quiet laptop with no signal at all.",
+        "Every master craftsperson starts with simple daily practice: show up, measure honestly, fix one tiny flaw at a time, and let consistency compound into extraordinary results."
+      ],
+      code: [
+        "const binarySearch = (arr, target) => { let lo = 0, hi = arr.length - 1; while (lo <= hi) { const mid = (lo + hi) >> 1; if (arr[mid] === target) return mid; arr[mid] < target ? lo = mid + 1 : hi = mid - 1; } return -1; };",
+        "def fibonacci(n: int) -> list[int]:\n  seq = [0, 1]\n  while len(seq) < n:\n    seq.append(seq[-1] + seq[-2])\n  return seq[:n]",
+        "async function fetchLocalAI(prompt) { const res = await fetch('http://127.0.0.1:8080/v1/chat/completions', { method: 'POST', body: JSON.stringify({ prompt }) }); return await res.json(); }"
+      ],
+      nums: [
+        "Order #48291: 12 units @ $19.99 = $239.88 (18% GST: $43.18) -> Total: $283.06 | Ref: 2026-12-27 [99.4% OK]",
+        "IPv4: 192.168.1.42:8080 | Mask: 255.255.255.0 | Latency: 14.2ms | Checksum: 0x7F3A9B12 | Batch: #33/100"
+      ]
+    };
+
+    const KB_ROWS = [
+      ['`','1','2','3','4','5','6','7','8','9','0','-','=','Backspace'],
+      ['q','w','e','r','t','y','u','i','o','p','[',']','\\'],
+      ['a','s','d','f','g','h','j','k','l',';',"'",'Enter'],
+      ['z','x','c','v','b','n','m',',','.','/'],
+      [' ']
+    ];
+
+    // Web Audio Mechanical Switch Synthesizer
+    let ac = null;
+    function playSwitchSound(isErr, isEnter) {
+      const mode = document.getElementById('soundSel').value;
+      if (mode === 'mute') return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!ac) ac = new AC();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime;
+
+      if (mode === 'thock') {
+        // Creamy low-frequency woody thock
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(isErr ? 115 : 195 + Math.random() * 26, t);
+        o.frequency.exponentialRampToValueAtTime(52, t + 0.045);
+        g.gain.setValueAtTime(0.28, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 0.06);
+      } else if (mode === 'click') {
+        // Crisp Cherry MX Blue snap
+        const len = Math.floor(ac.sampleRate * 0.022);
+        const buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+        const src = ac.createBufferSource(); src.buffer = buf;
+        const flt = ac.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = isErr ? 900 : 3400;
+        const g = ac.createGain(); g.gain.setValueAtTime(0.32, t);
+        src.connect(flt); flt.connect(g); g.connect(ac.destination); src.start(t);
+      } else if (mode === 'typewriter') {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(isEnter ? 1480 : 620 + Math.random() * 80, t);
+        o.frequency.exponentialRampToValueAtTime(isEnter ? 1420 : 120, t + (isEnter ? 0.16 : 0.03));
+        g.gain.setValueAtTime(isEnter ? 0.14 : 0.16, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + (isEnter ? 0.18 : 0.035));
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + (isEnter ? 0.19 : 0.04));
+      }
+    }
+
+    // Build On-Screen Keyboard
+    const kbEl = document.getElementById('keyboard');
+    const keyEls = {};
+    KB_ROWS.forEach(row => {
+      const rDiv = document.createElement('div');
+      rDiv.className = 'kb-row';
+      row.forEach(k => {
+        const cap = document.createElement('div');
+        cap.className = 'kcap' + (k === ' ' ? ' space' : (k.length > 1 ? ' wide' : ''));
+        cap.textContent = k === ' ' ? 'SPACE' : k.toUpperCase();
+        keyEls[k.toLowerCase()] = cap;
+        rDiv.appendChild(cap);
+      });
+      kbEl.appendChild(rDiv);
+    });
+
+    const BEST_KEY = 'valyrian_type_best_v1';
+    let mode = 'prose', timeLimit = 30, ghostOn = true;
+    let targetText = '', typed = '', started = false, finished = false;
+    let startTime = 0, timerIv = null, ghostIv = null, streak = 0, maxStreak = 0;
+    let totalHits = 0, totalErrs = 0, wpmHistory = [];
+    let keyStats = {}; // key -> { ok, err }
+    let bestWpm = +(localStorage.getItem(BEST_KEY) || 0);
+    document.getElementById('stBest').textContent = bestWpm;
+
+    const arena = document.getElementById('arena');
+    const arenaText = document.getElementById('arenaText');
+    const hiddenInp = document.getElementById('hiddenInput');
+
+    function pickText() {
+      if (mode === 'custom') {
+        const c = document.getElementById('customArea').value.trim();
+        return c || PASSAGES.prose[0];
+      }
+      const list = PASSAGES[mode];
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function clearHeatmap() {
+      Object.values(keyEls).forEach(el => el.classList.remove('hm-good', 'hm-warn', 'hm-bad'));
+    }
+
+    function renderText(ghostPos = -1) {
+      let html = '';
+      for (let i = 0; i < targetText.length; i++) {
+        const ch = targetText[i];
+        const safe = ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
+        let cls = 'ch';
+        if (i < typed.length) cls += typed[i] === ch ? ' ok' : ' bad';
+        else if (i === typed.length) cls += ' cur';
+        if (ghostOn && started && !finished && i === ghostPos && i !== typed.length) cls += ' ghost';
+        html += `<span class="${cls}">${safe}</span>`;
+      }
+      arenaText.innerHTML = html;
+    }
+
+    function resetRun() {
+      clearInterval(timerIv); clearInterval(ghostIv);
+      targetText = pickText();
+      typed = ''; started = false; finished = false;
+      streak = 0; maxStreak = 0; totalHits = 0; totalErrs = 0; wpmHistory = []; keyStats = {};
+      document.getElementById('stWpm').textContent = '0';
+      document.getElementById('stAcc').textContent = '100%';
+      document.getElementById('stTime').textContent = timeLimit ? timeLimit + 's' : '0s';
+      document.getElementById('stStreak').textContent = '0';
+      document.getElementById('resBox').classList.remove('show');
+      clearHeatmap();
+      renderText();
+      hiddenInp.value = '';
+      hiddenInp.focus();
+    }
+
+    function computeStats() {
+      const elapsed = Math.max(0.5, (performance.now() - startTime) / 1000);
+      let correct = 0;
+      for (let i = 0; i < typed.length; i++) if (typed[i] === targetText[i]) correct++;
+      const wpm = Math.round((correct / 5) / (elapsed / 60));
+      const acc = totalHits ? Math.round(((totalHits - totalErrs) / totalHits) * 100) : 100;
+      return { wpm, acc, elapsed };
+    }
+
+    function finishRun() {
+      if (finished) return;
+      finished = true;
+      clearInterval(timerIv); clearInterval(ghostIv);
+      const { wpm, acc, elapsed } = computeStats();
+      document.getElementById('stWpm').textContent = wpm;
+      document.getElementById('stAcc').textContent = acc + '%';
+      let isNewBest = false;
+      if (wpm > bestWpm && acc >= 80) {
+        bestWpm = wpm; isNewBest = true;
+        localStorage.setItem(BEST_KEY, bestWpm);
+        document.getElementById('stBest').textContent = bestWpm;
+      }
+
+      // Apply Per-Key Accuracy Heatmap
+      Object.entries(keyStats).forEach(([k, st]) => {
+        const el = keyEls[k]; if (!el) return;
+        const rate = st.ok / Math.max(1, st.ok + st.err);
+        el.classList.add(rate >= 0.92 ? 'hm-good' : rate >= 0.72 ? 'hm-warn' : 'hm-bad');
+      });
+
+      document.getElementById('resHeadline').textContent = isNewBest ? `🏆 New Personal Best: ${wpm} WPM!` : `Run Complete — ${wpm} WPM`;
+      document.getElementById('resSub').textContent = `Accuracy: ${acc}% · Max Streak: ${maxStreak} · Time: ${elapsed.toFixed(1)}s · Mode: ${mode.toUpperCase()}`;
+      document.getElementById('resBox').classList.add('show');
+      drawChart();
+    }
+
+    function drawChart() {
+      const cv = document.getElementById('wpmChart'), ctx = cv.getContext('2d');
+      ctx.fillStyle = '#040806'; ctx.fillRect(0, 0, cv.width, cv.height);
+      const pts = wpmHistory.length ? wpmHistory : [computeStats().wpm];
+      const maxV = Math.max(40, ...pts);
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath();
+      pts.forEach((v, i) => {
+        const x = 24 + (i / Math.max(1, pts.length - 1)) * (cv.width - 48);
+        const y = cv.height - 20 - (v / maxV) * (cv.height - 40);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.fillStyle = '#86a397'; ctx.font = '12px monospace';
+      ctx.fillText(`Peak: ${Math.max(...pts)} WPM`, 14, 18);
+    }
+
+    function startTimers() {
+      startTime = performance.now();
+      timerIv = setInterval(() => {
+        const { wpm, acc, elapsed } = computeStats();
+        wpmHistory.push(wpm);
+        document.getElementById('stWpm').textContent = wpm;
+        document.getElementById('stAcc').textContent = acc + '%';
+        if (timeLimit > 0) {
+          const left = Math.max(0, Math.ceil(timeLimit - elapsed));
+          document.getElementById('stTime').textContent = left + 's';
+          if (left <= 0) finishRun();
+        } else {
+          document.getElementById('stTime').textContent = Math.floor(elapsed) + 's';
+        }
+      }, 450);
+
+      if (ghostOn && bestWpm > 0) {
+        ghostIv = setInterval(() => {
+          const elapsedMin = (performance.now() - startTime) / 60000;
+          const pos = Math.min(targetText.length - 1, Math.floor(bestWpm * 5 * elapsedMin));
+          renderText(pos);
+        }, 120);
+      }
+    }
+
+    function flashKey(k) {
+      const el = keyEls[k.toLowerCase()];
+      if (!el) return;
+      el.classList.add('pressed');
+      setTimeout(() => el.classList.remove('pressed'), 110);
+    }
+
+    arena.onclick = () => hiddenInp.focus();
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement === document.getElementById('customArea')) return;
+      if (e.key === 'Escape') { e.preventDefault(); resetRun(); return; }
+      if (finished) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        typed = typed.slice(0, -1);
+        flashKey('backspace');
+        playSwitchSound(false, false);
+        renderText();
+        return;
+      }
+      if (e.key === 'Enter' || e.key.length === 1) {
+        e.preventDefault();
+        const ch = e.key === 'Enter' ? '\n' : e.key;
+        if (!started) { started = true; startTimers(); }
+        const expected = targetText[typed.length];
+        const isOk = ch === expected;
+        totalHits++;
+        const statK = (expected || ch).toLowerCase();
+        keyStats[statK] = keyStats[statK] || { ok: 0, err: 0 };
+        if (isOk) { streak++; maxStreak = Math.max(maxStreak, streak); keyStats[statK].ok++; }
+        else { totalErrs++; streak = 0; keyStats[statK].err++; }
+
+        typed += ch;
+        document.getElementById('stStreak').textContent = streak;
+        flashKey(e.key === 'Enter' ? 'enter' : ch);
+        playSwitchSound(!isOk, e.key === 'Enter');
+        renderText();
+        if (typed.length >= targetText.length) finishRun();
+      }
+    });
+
+    // Toolbar bindings
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+      mode = b.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('customBox').classList.toggle('show', mode === 'custom');
+      if (mode !== 'custom') resetRun();
+    });
+    document.querySelectorAll('[data-time]').forEach(b => b.onclick = () => {
+      timeLimit = +b.dataset.time;
+      document.querySelectorAll('[data-time]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      resetRun();
+    });
+    document.getElementById('applyCustom').onclick = () => { document.getElementById('customBox').classList.remove('show'); resetRun(); };
+    document.getElementById('restartBtn').onclick = resetRun;
+    document.getElementById('nextRun').onclick = resetRun;
+    document.getElementById('ghostToggle').onclick = (e) => {
+      ghostOn = !ghostOn;
+      e.currentTarget.textContent = ghostOn ? '👻 Ghost: ON' : '👻 Ghost: OFF';
+      renderText();
+    };
+    document.getElementById('copyRes').onclick = () => {
+      const { wpm, acc } = computeStats();
+      navigator.clipboard?.writeText(`ValyrianType — ${wpm} WPM | ${acc}% Accuracy | Max Streak: ${maxStreak} | https://valyriancipher.github.io/type/`);
+      document.getElementById('copyRes').textContent = '✓ Copied!';
+      setTimeout(() => document.getElementById('copyRes').textContent = '📋 Copy Score', 1500);
+    };
+
+    resetRun();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+  </script>
+</body>
+</html>
